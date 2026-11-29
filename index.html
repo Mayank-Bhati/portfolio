@@ -61,8 +61,8 @@
 
     <div class="metrics reveal">
       <div class="metric"><div class="n">6.5M+</div><div class="l">users served</div></div>
-      <div class="metric"><div class="n">~85%</div><div class="l">sync time cut</div></div>
-      <div class="metric"><div class="n">99.99%</div><div class="l">fewer API calls</div></div>
+      <div class="metric"><div class="n">60–70%</div><div class="l">faster large syncs</div></div>
+      <div class="metric"><div class="n">99%</div><div class="l">fewer API calls</div></div>
       <div class="metric"><div class="n">10x</div><div class="l">peak order scale</div></div>
     </div>
   </header>
@@ -74,8 +74,8 @@
     <div class="about-grid">
       <div class="about-body reveal">
         <p>I'm an <b>ex-Adobe, ex-Samsung backend engineer</b> who works at the boundary of distributed systems and applied AI. I turn ambiguous operational problems into production-ready software: understand the workflow, find the failure modes, build the integration, and make the result measurable and supportable.</p>
-        <p>At Adobe I owned the end-to-end roster sync pipeline: a <b>distributed roster-reconciliation platform</b> of four Kafka-connected services serving <span class="hl">6.5M+ K-12 users</span>. I cut worst-case sync time by ~85%, removed a throttling bottleneck by replacing per-user calls with bulk aggregation, and designed heartbeat-based recovery so interrupted work could safely self-heal after pod failures.</p>
-        <p>At Adobe I also built and deployed the <b>RosterSync Incident Copilot</b>, a production incident-investigation product combining live operational evidence with retrieved engineering knowledge. It applied <b>RAG, hybrid retrieval, reranking, tool-based retrieval, grounded generation, citations, and LLM evaluation</b> to incident investigation. At Samsung I maintained and extended high-traffic catalogue and checkout services for samsung.com/in, shipping new features, improving latency by 15–25% and helping the platform absorb order volumes up to 10x during launches and festive sales.</p>
+        <p>At Adobe I owned the end-to-end roster sync pipeline: a <b>distributed roster-reconciliation platform</b> of four Kafka-connected services serving <span class="hl">6.5M+ K-12 users</span>. I made large-district syncs 60–70% faster by replacing per-user API calls with batch endpoints (1,000+ calls down to 2–4 per sync), and designed heartbeat-based recovery so interrupted work could safely self-heal after pod failures.</p>
+        <p>At Adobe I also built and deployed the <b>RosterSync Incident Copilot</b>, a production incident-investigation product combining live operational evidence with retrieved engineering knowledge. It applied <b>RAG, hybrid retrieval, reranking, tool-based retrieval, grounded generation, citations, and LLM evaluation</b> to incident investigation. At Samsung I built and operated high-traffic catalogue and checkout services for samsung.com/in, shipping new features, improving latency by 15–25% and helping the platform absorb order volumes up to 10x during launches and festive sales.</p>
       </div>
       <div class="principles reveal">
         <div class="h">// how I work</div>
@@ -103,10 +103,11 @@
         <div class="node-meta">Education Platform · Roster Sync · Java 17, Spring Boot, Kafka, Redis, PostgreSQL/Aurora</div>
         <ul>
           <li>Owned the end-to-end <b>RosterSync pipeline</b>: four Kafka-connected services forming a distributed roster-reconciliation platform, keeping Adobe Admin Console consistent with Clever &amp; ClassLink for <b>6.5M+ K-12 users</b> at 99.9%+ uptime</li>
-          <li>Cut worst-case sync on a <b>120k+ user district from ~12.5h to ~1h50m (~85%)</b> via bounded-parallel chunked async, Aurora read replicas, and JVM/GC tuning — zero extra infra spend</li>
-          <li>Replaced O(N) per-user fetches with <b>bulk /sections aggregation</b> in Redis — <b>~99.99% fewer</b> downstream API calls, killing ClassLink 429 throttling at back-to-school</li>
+          <li>Replaced per-user API calls with <b>batch endpoints</b>: <b>1,000+ calls down to 2–4 per sync (99% fewer)</b>, ending ClassLink 429 throttling and making large-district processing <b>60–70% faster</b></li>
+          <li>Tuned heavy syncs with <b>bounded-parallel chunked async processing</b>, Aurora read replicas, Redis aggregation and JVM/GC tuning</li>
           <li>Designed a <b>task-based heartbeat with atomic-claim recovery</b> that self-heals syncs after pod crashes; made cache invalidation event-driven to close a drift bug</li>
-          <li>Improved production resilience with <b>circuit breakers, retries, and bounded error payloads</b>; monitored services with Splunk/Grafana, resolved <b>150+ Critical/Blocker</b> issues, and used JUnit 5 and Spring integration testing</li>
+          <li>Made Kafka consumers fault-tolerant with <b>DLQ, exponential backoff and circuit breakers</b>, eliminating data-loss incidents; fixed service-to-service failures by shrinking payloads <b>~85%</b> with gzip, with no API change</li>
+          <li>Ran production on <b>Kubernetes</b> (Helm, autoscaling, Splunk alerts): <b>MTTD under 15 minutes</b>, <b>150+ Critical/Blocker</b> issues resolved; tested with JUnit 5 and Spring integration tests</li>
           <li>Built and deployed the <b>RosterSync Incident Copilot</b> as an Adobe production product, combining live sync state and logs/metrics with runbooks, architecture documentation, error guides, and historical incidents to produce grounded diagnoses with citations</li>
           <li>Designed separate retrieval paths for live operational tools and stable engineering knowledge, using <b>embeddings, vector search, hybrid semantic + keyword retrieval, metadata/ACL filtering, and reranking</b></li>
           <li>Added <b>LLM evaluation and safety guardrails</b> for retrieval recall, groundedness, citation precision, latency, graceful degradation, tenant-aware filtering, and explicit separation of evidence from model inference</li>
@@ -119,11 +120,12 @@
         </div>
         <div class="node-meta">samsung.com/in · Catalogue &amp; Checkout Platform · Java, Spring Boot, PostgreSQL, Kafka, Redis</div>
         <ul>
-          <li>Maintained and extended high-traffic <b>catalogue and checkout services</b>, shipping new features, supporting <b>millions of daily requests</b> at 99.9%+ uptime</li>
+          <li>Built and operated high-traffic <b>catalogue and checkout services</b>, shipping new features, supporting <b>millions of daily requests</b> at 99.9%+ uptime</li>
           <li>Worked on <b>surge handling</b> with bounded thread pools and Kafka-based load leveling, helping services absorb order volumes up to <b>10x</b> during Galaxy launches and festive sales</li>
           <li>Reduced <b>REST API latency by 15–25%</b> through query-plan analysis, composite indexing, N+1 elimination, and targeted Redis caching</li>
           <li>Improved checkout resilience with <b>idempotency keys, retry-safe APIs, circuit breakers, and defensive error handling</b>; led SIT/UAT for critical releases and supported production debugging</li>
-          <li>Delivered React components and API integrations when needed, while primarily owning backend services, performance, and distributed-system concerns</li>
+          <li>Built <b>reactive APIs</b> with Spring WebFlux and React storefront features, while primarily owning backend services and performance</li>
+          <li><b>Mentored ~10 engineers</b> in low-level design, architecture and data structures</li>
         </ul>
       </div>
       <div class="node dim reveal">
@@ -172,7 +174,7 @@
         </ul>
       </div>
       <div class="stack">
-        <span class="chip">Spring Boot</span><span class="chip">LLM APIs</span><span class="chip">Tool Calling</span><span class="chip">Agentic AI</span>
+        <span class="chip">Spring Boot</span><span class="chip">Spring AI</span><span class="chip">LangChain4j</span><span class="chip">LLM APIs</span><span class="chip">Tool Calling</span><span class="chip">Agentic AI</span>
         <span class="chip">RAG</span><span class="chip">Hybrid Retrieval</span><span class="chip">Reranking</span><span class="chip">LLM Evaluation</span>
       </div>
     </div>
@@ -207,6 +209,7 @@
         </ul>
       </div>
       <div class="stack">
+        <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LangGraph</span><span class="chip">LangSmith</span><span class="chip">Qdrant</span><span class="chip">React</span>
         <span class="chip">Agentic AI</span><span class="chip">LLM Tool Calling</span><span class="chip">Document Understanding</span>
         <span class="chip">Full-Stack</span><span class="chip">Human-in-the-Loop</span>
       </div>
@@ -303,7 +306,7 @@
         </ul>
       </div>
       <div class="stack">
-        <span class="chip">Java · Spring Boot</span><span class="chip">Multi-tenant</span><span class="chip">RBAC</span>
+        <span class="chip">Java · Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Multi-tenant</span><span class="chip">RBAC</span>
         <span class="chip">Gemini API</span><span class="chip">AWS ECS · Docker</span>
       </div>
       <a class="proj-link" href="https://www.zorovah.com/products/" target="_blank" rel="noopener">zorovah.com →</a>
@@ -315,13 +318,14 @@
     <div class="eyebrow reveal">04 · skills</div>
     <h2 class="sec reveal">The stack, honestly weighted.</h2>
     <div class="skills-grid">
-      <div class="skill-card reveal"><div class="sh">Backend &amp; languages</div><div class="skill-list"><span>Java 17/21</span><span>Spring Boot</span><span>Spring Security</span><span>JPA/Hibernate</span><span>JavaScript</span><span>SQL</span></div></div>
+      <div class="skill-card reveal"><div class="sh">Backend &amp; languages</div><div class="skill-list"><span>Java 17/21</span><span>Python</span><span>Spring Boot</span><span>Spring WebFlux</span><span>Spring Security</span><span>JPA/Hibernate</span><span>FastAPI</span><span>REST APIs</span><span>Microservices</span><span>JavaScript</span><span>SQL</span></div></div>
       <div class="skill-card reveal"><div class="sh">Distributed systems</div><div class="skill-list"><span>Kafka</span><span>Event-Driven Architecture</span><span>Concurrency</span><span>Idempotency</span><span>Backpressure</span><span>Heartbeats &amp; Recovery</span><span>Resilience4j</span></div></div>
-      <div class="skill-card reveal"><div class="sh">Applied AI &amp; retrieval</div><div class="skill-list"><span>RAG</span><span>LLM APIs</span><span>Embeddings</span><span>Vector Search</span><span>Hybrid Retrieval</span><span>Reranking</span><span>Tool Calling</span><span>Prompt Engineering</span></div></div>
-      <div class="skill-card reveal"><div class="sh">AI quality &amp; safety</div><div class="skill-list"><span>Grounded Outputs</span><span>Citations</span><span>LLM Evaluation</span><span>Retrieval Evaluation</span><span>Structured Output</span><span>Human-in-the-loop</span></div></div>
-      <div class="skill-card reveal"><div class="sh">Data &amp; caching</div><div class="skill-list"><span>PostgreSQL/Aurora</span><span>Redis</span><span>MongoDB</span><span>MySQL</span></div></div>
-      <div class="skill-card reveal"><div class="sh">Cloud &amp; DevOps</div><div class="skill-list"><span>AWS (ECS, S3)</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Splunk</span><span>Grafana</span></div></div>
-      <div class="skill-card reveal"><div class="sh">Frontend · working familiarity</div><div class="skill-list"><span>React</span><span>Next.js</span><span>HTML/CSS</span><span>Responsive UI</span><span>REST &amp; WebSocket</span></div></div>
+      <div class="skill-card reveal"><div class="sh">Applied AI &amp; retrieval</div><div class="skill-list"><span>AI Agents</span><span>Tool Calling</span><span>RAG</span><span>Spring AI</span><span>LangChain4j</span><span>LangGraph</span><span>LangSmith</span><span>LLM APIs</span><span>Embeddings</span><span>Vector Search</span><span>Hybrid Retrieval</span><span>Reranking</span><span>Prompt Engineering</span></div></div>
+      <div class="skill-card reveal"><div class="sh">AI quality &amp; safety</div><div class="skill-list"><span>Agent Evaluation</span><span>Grounded Outputs</span><span>Citations</span><span>LLM Evaluation</span><span>Retrieval Evaluation</span><span>Structured Output</span><span>Human-in-the-loop</span></div></div>
+      <div class="skill-card reveal"><div class="sh">Data &amp; caching</div><div class="skill-list"><span>PostgreSQL/Aurora</span><span>MySQL</span><span>MongoDB</span><span>Redis</span><span>Qdrant</span></div></div>
+      <div class="skill-card reveal"><div class="sh">Cloud &amp; DevOps</div><div class="skill-list"><span>AWS (ECS, S3)</span><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>Jenkins</span><span>GitHub Actions</span><span>CI/CD</span><span>Vault</span><span>Splunk</span><span>Grafana</span><span>Prometheus</span></div></div>
+      <div class="skill-card reveal"><div class="sh">Testing &amp; practices</div><div class="skill-list"><span>JUnit 5</span><span>Mockito</span><span>System Design (LLD)</span><span>Claude Code</span><span>GitHub Copilot</span><span>Cursor</span></div></div>
+      <div class="skill-card reveal"><div class="sh">Frontend · working familiarity</div><div class="skill-list"><span>React</span><span>HTML/CSS</span><span>Responsive UI</span><span>REST &amp; WebSocket</span></div></div>
     </div>
   </section>
 
