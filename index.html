@@ -97,6 +97,19 @@
     <div class="timeline">
       <div class="node reveal">
         <div class="node-head">
+          <div><span class="node-role">Founding Engineer</span> · <span class="node-co">Zorovah</span></div>
+          <div class="node-date">May 2026 — Present</div>
+        </div>
+        <div class="node-meta">Gurugram · Zorovah Schools, multi-tenant school ERP and Android app · Java, Spring Boot, PostgreSQL, AWS ECS, React</div>
+        <ul>
+          <li>Building a <b>multi-tenant school ERP and Android app</b> live in <b>30+ schools with 10,000+ students</b> and <b>₹10 Cr+</b> in fees tracked a year: fees, admissions, attendance, exams, notices and live bus tracking, in English and Hindi</li>
+          <li>Engineered <b>tenant isolation</b> (JWT claims mapped to Hibernate filters) and role-based access for staff and parents with Spring Boot and PostgreSQL</li>
+          <li>Prototyped <b>Gemini-based student report generation</b> with schema-validated JSON output; held back from rollout to keep token spend within a pre-revenue budget</li>
+          <li>Run the platform on <b>Docker and AWS ECS</b> behind Cloudflare, with OTP logins and daily backups; built the React front end</li>
+        </ul>
+      </div>
+      <div class="node reveal">
+        <div class="node-head">
           <div><span class="node-role">Member of Technical Staff 2</span> · <span class="node-co">Adobe</span></div>
           <div class="node-date">Jun 2024 — May 2026</div>
         </div>
@@ -291,26 +304,6 @@
       </div>
     </div>
 
-    <!-- Zorovah -->
-    <div class="proj reveal">
-      <div class="proj-head">
-        <div class="proj-title"><span class="em">Zorovah</span> — Multi-Tenant School SaaS</div>
-        <div class="proj-badge">FOUNDER · BACKEND DEVELOPER</div>
-      </div>
-      <p class="proj-lead">A multi-tenant operations platform for Indian K-12 schools — fee collection, admissions, attendance, and communication in one reliable system instead of fragmented tools.</p>
-      <div class="proj-block">
-        <div class="bh">Engineering detail</div>
-        <ul>
-          <li>Multi-tenant backend with strict <b>tenant-level data isolation and RBAC</b> via scoped token validation; stateless services, connection pooling, fault-tolerant REST contracts on AWS ECS</li>
-          <li>Integrated the <b>Gemini API</b> as a clean backend service — structured JSON output, async generation, human-in-the-loop review — to auto-generate student progress reports, cutting teacher reporting time <b>~80%</b></li>
-        </ul>
-      </div>
-      <div class="stack">
-        <span class="chip">Java · Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Multi-tenant</span><span class="chip">RBAC</span>
-        <span class="chip">Gemini API</span><span class="chip">AWS ECS · Docker</span>
-      </div>
-      <a class="proj-link" href="https://www.zorovah.com/products/" target="_blank" rel="noopener">zorovah.com →</a>
-    </div>
   </section>
 
   <!-- SKILLS -->
